@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOUND BABY — официальный сайт</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:#050507;color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    overflow-x:hidden;line-height:1.6;
+  }
+
+  /* ФОН ЯЛТЫ */
+  .bg-photo{
+    position:fixed;inset:0;z-index:-4;
+    background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Yalta_city_view_from_Ai-Petri_mountain.jpg/1920px-Yalta_city_view_from_Ai-Petri_mountain.jpg') center/cover no-repeat;
+    filter:brightness(.35) saturate(1.15) contrast(1.05);
+    transform:scale(1.05);
+  }
+
+  .bg-overlay{
+    position:fixed;inset:0;z-index:-3;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(168,85,247,.35),transparent 45%),
+      radial-gradient(circle at 80% 70%,rgba(255,107,0,.28),transparent 45%),
+      radial-gradient(circle at 50% 100%,rgba(255,0,102,.18),transparent 55%);
+    animation:bgmove 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgmove{0%{filter:blur(0)}100%{filter:blur(30px)}}
+
+  .grid{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at center,black 25%,transparent 75%);
+    -webkit-mask-image:radial-gradient(circle at center,black 25%,transparent 75%);
+  }
+
+  .particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .particle{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle,#fff 0%,rgba(168,85,247,.8) 40%,transparent 70%);
+    animation:floatUp linear infinite;
+    opacity:.6;
+  }
+  @keyframes floatUp{
+    from{transform:translateY(100vh) scale(.6);opacity:0}
+    10%{opacity:.7}
+    90%{opacity:.7}
+    to{transform:translateY(-20vh) scale(1.1);opacity:0}
+  }
+
+  .wrap{position:relative;z-index:5;max-width:960px;margin:0 auto;padding:0 20px}
+
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;
+    position:relative;
+  }
+
+  .hero h1{
+    white-space: nowrap;
+    font-size: clamp(42px, 11vw, 120px);
+    font-weight: 900;
+    letter-spacing: .04em;
+    line-height: 1;
+    background: linear-gradient(90deg,#ff6b00,#ff0066,#a855f7,#00e5ff,#ff6b00);
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient 6s linear infinite, glow 2.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 25px rgba(168,85,247,.8)) drop-shadow(0 0 60px rgba(255,107,0,.45));
+  }
+  @keyframes gradient{to{background-position:400% 0}}
+  @keyframes glow{
+    from{filter:drop-shadow(0 0 20px rgba(168,85,247,.6)) drop-shadow(0 0 40px rgba(255,107,0,.3))}
+    to{filter:drop-shadow(0 0 40px rgba(168,85,247,.95)) drop-shadow(0 0 80px rgba(255,107,0,.6))}
+  }
+
+  .hero .sub{
+    margin-top:20px;color:#e4e4e7;letter-spacing:.55em;
+    text-transform:uppercase;font-size:12px;
+  }
+  .scroll-hint{
+    position:absolute;bottom:28px;font-size:12px;color:#a1a1aa;
+    letter-spacing:2px;animation:bounce 2s infinite;
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  .marquee{
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding:18px 0;overflow:hidden;white-space:nowrap;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+  }
+  .marquee span{
+    display:inline-block;padding:0 30px;
+    font-weight:800;letter-spacing:5px;font-size:15px;
+    color:#ff6b00;text-transform:uppercase;
+    animation:scroll 14s linear infinite;
+  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .section{padding:90px 0}
+  .card{
+    background:rgba(5,5,7,.6);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:24px;padding:32px;margin-bottom:26px;
+    backdrop-filter:blur(18px);
+    transition:transform .35s,box-shadow .35s,border-color .35s;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;top:0;left:-100%;
+    width:100%;height:2px;
+    background:linear-gradient(90deg,transparent,#a855f7,#ff6b00,transparent);
+    transition:left .6s;
+  }
+  .card:hover::before{left:100%}
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(168,85,247,.65);
+    box-shadow:0 24px 80px rgba(168,85,247,.25);
+  }
+  h2{
+    font-size:20px;letter-spacing:3px;text-transform:uppercase;
+    color:#ff6b00;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2::before{
+    content:'';width:8px;height:8px;border-radius:50%;
+    background:#a855f7;box-shadow:0 0 12px #a855f7;
+  }
+  .bio p{color:#e4e4e7;margin-bottom:12px}
+  .bio p:last-child{margin-bottom:0}
+
+  .track{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);
+    gap:12px;flex-wrap:wrap;
+  }
+  .track:last-child{border-bottom:none}
+  .track-name{font-weight:700;font-size:17px}
+  .track a{
+    padding:10px 22px;border-radius:999px;text-decoration:none;
+    color:#fff;font-weight:700;font-size:14px;
+    background:linear-gradient(90deg,#ff6b00,#a855f7);
+    transition:transform .25s,box-shadow .25s;
+    box-shadow:0 8px 24px rgba(168,85,247,.25);
+    white-space:nowrap;
+  }
+  .track a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,107,0,.4)}
+
+  .artist-card{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .artist-card .badge{
+    padding:8px 18px;border-radius:999px;
+    background:rgba(168,85,247,.18);
+    border:1px solid rgba(168,85,247,.5);
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    color:#c4b5fd;
+  }
+  .artist-card a.btn{
+    padding:16px 34px;border-radius:999px;text-decoration:none;
+    color:#000;font-weight:900;font-size:16px;
+    background:linear-gradient(90deg,#ff6b00,#ff0066);
+    transition:transform .25s,box-shadow .25s;
+    box-shadow:0 12px 40px rgba(255,0,102,.35);
+  }
+  .artist-card a.btn:hover{transform:scale(1.04);box-shadow:0 16px 50px rgba(255,107,0,.5)}
+
+  .donate{
+    display:block;text-align:center;padding:22px;
+    border-radius:18px;font-weight:900;letter-spacing:1px;
+    font-size:17px;text-decoration:none;color:#fff;
+    background:linear-gradient(90deg,#ff0066,#ff6b00);
+    box-shadow:0 12px 40px rgba(255,0,102,.35);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .donate:hover{transform:scale(1.03);box-shadow:0 16px 50px rgba(255,107,0,.5)}
+
+  .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+  .socials a{
+    padding:14px 28px;border-radius:999px;text-decoration:none;
+    color:#fff;font-weight:700;font-size:14px;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(8px);
+    transition:all .25s;
+  }
+  .socials a:hover{
+    background:linear-gradient(90deg,#ff6b00,#a855f7);
+    border-color:transparent;
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(168,85,247,.35);
+  }
+
+  footer{text-align:center;padding:40px 0;color:#a1a1aa;font-size:12px}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+  .reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="grid"></div>
+<div class="particles" id="particles"></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>SOUND BABY</h1>
+    <p class="sub">Музыка · Контент</p>
+    <div class="scroll-hint">↓ листай вниз ↓</div>
+  </div>
+
+  <div class="marquee">
+    <span>SOUND BABY ✦ НОВЫЕ ТРЕКИ ✦ SOUND BABY ✦ НОВЫЕ ТРЕКИ ✦ </span>
+  </div>
+
+  <div class="section">
+    <div class="card bio reveal">
+      <h2>Биография</h2>
+      <p>SOUND BABY — российский музыкальный артист и контентмейкер. Пишет музыку с 2021 года.</p>
+      <p>В 2023 году получил первый микрофон в подарок и начал записывать треки. В 2024 году приобрёл звуковую карту, стойку для микрофона и наушники, после чего начал выпускать музыку официально.</p>
+      <p>С 2025 года активно вкладывает средства в собственное творчество: покупку битов, профессиональное сведение и мастеринг, создание обложек, караоке-синхронизацию текстов, дистрибьюцию и продвижение релизов.</p>
+      <p>SOUND BABY ведёт активную контент-деятельность: ежедневно публикует сниппеты и короткие видео, развивает Telegram-канал, YouTube, TikTok и Instagram.</p>
+    </div>
+
+    <div class="card reveal">
+      <h2>Карточка артиста</h2>
+      <div class="artist-card">
+        <span class="badge">SOUND BABY</span>
+        <p style="color:#cbd5e1;">Слушай все треки на Яндекс.Музыке</p>
+        <a class="btn" href="https://music.yandex.ru/artist/23714278?ref_id=536B9EFC-B394-4CC6-8FCE-32D1B7575F49&utm_medium=copy_link" target="_blank">Открыть карточку артиста</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h2>Треки</h2>
+      <div class="track">
+        <div class="track-name">01 · Мокрый асфальт</div>
+        <a href="https://music.yandex.ru/album/41699942/track/150525914?ref_id=ADCBC9D7-353A-483A-B0DE-15F66FEA20EB&utm_medium=copy_link" target="_blank">Слушать</a>
+      </div>
+      <div class="track">
+        <div class="track-name">02 · Скажите нет</div>
+        <a href="https://music.yandex.ru/album/44511808/track/157200258?ref_id=697177D2-CAC6-44FF-A72D-B5FB7E3DCC57&utm_medium=copy_link" target="_blank">Слушать</a>
+      </div>
+      <div class="track">
+        <div class="track-name">03 · My thrill</div>
+        <a href="https://music.yandex.ru/album/42230093/track/151730357?ref_id=4A344986-401B-43D8-90ED-482AE430FCFA&utm_medium=copy_link" target="_blank">Слушать</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h2>Поддержать</h2>
+      <a class="donate" href="https://donatty.com/soundbaby82" target="_blank">💸 Поддержать звёздочкой</a>
+    </div>
+
+    <div class="socials reveal">
+      <a href="https://youtube.com/@sound_baby82" target="_blank">YouTube</a>
+      <a href="https://www.tiktok.com/@soundbaby.crimea" target="_blank">TikTok</a>
+      <a href="https://t.me/soundbabyfit82" target="_blank">Telegram</a>
+      <a href="https://instagram.com/soundbaby.crimea" target="_blank">Instagram</a>
+    </div>
+  </div>
+
+  <footer>© 2026 SOUND BABY. Все права защищены.</footer>
+</div>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="mokry-asfalt.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-btn" onclick="playMusic()" style="
+  position:fixed; bottom:24px; right:24px; z-index:100;
+  padding:14px 24px; border-radius:999px; border:none;
+  background:linear-gradient(90deg,#ff6b00,#a855f7);
+  color:#fff; font-weight:800; font-size:14px;
+  box-shadow:0 10px 30px rgba(168,85,247,.4);
+  cursor:pointer; font-family:inherit;
+">
+  🎵 Включить музыку
+</button>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }});
+  },{threshold:.15});
+  els.forEach(el=>io.observe(el));
+
+  const particles = document.getElementById('particles');
+  for(let i=0;i<40;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*4+2;
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.animationDuration = (Math.random()*10+8)+'s';
+    p.style.animationDelay = (-Math.random()*15)+'s';
+    particles.appendChild(p);
+  }
+
+  function playMusic(){
+    const audio = document.getElementById('bg-music');
+    audio.volume = 0.5;
+    audio.play();
+    document.getElementById('music-btn').style.display = 'none';
+  }
+</script>
+</body>
+</html>
